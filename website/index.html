@@ -4,96 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ThinkCad – Elektronik simulieren. Arduino programmieren.</title>
-  <meta name="description" content="ThinkCad ist der native Elektronik- und Arduino-Simulator für Windows und Linux. Schaltungen bauen, C++ oder MicroPython schreiben, messen und lernen – kostenlos für Schulen und Privatnutzer.">
-  <meta name="theme-color" content="#060b16">
-  <link rel="canonical" href="./">
+  <meta name="description" content="ThinkCad ist der native Elektronik- und Arduino-Simulator für Windows und Linux. Schaltungen bauen, C++ oder MicroPython schreiben, messen und lernen. Kostenlos für Privatnutzer, eine Lizenz für die ganze Schule oder Firma.">
+  <meta name="theme-color" content="#05080f">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ThinkCad">
   <meta property="og:title" content="ThinkCad – Elektronik simulieren. Arduino programmieren.">
-  <meta property="og:description" content="Der native Schaltungs- und Mikrocontroller-Simulator für Windows und Linux. Kostenlos für Schulen und Privatnutzer.">
+  <meta property="og:description" content="Der native Schaltungs- und Mikrocontroller-Simulator für Windows und Linux.">
   <meta property="og:image" content="assets/img/hero-dark.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
-<!-- Icon-Sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.6" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.3 0 4 1.5 4.6 4"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="18" rx="1.5"/><path d="M15 9h4.5A.5.5 0 0120 9.5V21M8 7h3M8 11h3M8 15h3M2 21h20"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.5" stroke-width="1.4" opacity=".3"/><path d="M6.5 10.3l2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="18" rx="1.5"/><path d="M15 9h4.5a.5.5 0 01.5.5V21M8 7h3M8 11h3M8 15h3M2 21h20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
     <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.3l7.4-1v7.2H3V5.3zm8.4-1.2L21 2.8v8.7h-9.6V4.1zM3 12.5h7.4v7.2L3 18.7v-6.2zm8.4 0H21v8.7l-9.6-1.3v-7.4z"/></symbol>
-    <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.3 1.8-3.3 4.2 0 1.6.3 2.6-.7 4.2-1.2 1.9-2.8 3.8-2.8 6.1 0 .8.2 1.5.6 2"/><path d="M12 3c2.2 0 3.3 1.8 3.3 4.2 0 1.6-.3 2.6.7 4.2 1.2 1.9 2.8 3.8 2.8 6.1 0 .8-.2 1.5-.6 2"/><path d="M5 19.5c1.2.6 2.6 1.5 4 1.5 1 0 1.6-.8 3-.8s2 .8 3 .8c1.4 0 2.8-.9 4-1.5"/><circle cx="10.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".6" fill="currentColor"/><path d="M10.8 10c.7.5 1.7.5 2.4 0"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.3 1.8-3.3 4.2 0 1.6.3 2.6-.7 4.2-1.2 1.9-2.8 3.8-2.8 6.1 0 .8.2 1.5.6 2"/><path d="M12 3c2.2 0 3.3 1.8 3.3 4.2 0 1.6-.3 2.6.7 4.2 1.2 1.9 2.8 3.8 2.8 6.1 0 .8-.2 1.5-.6 2"/><path d="M5 19.5c1.2.6 2.6 1.5 4 1.5 1 0 1.6-.8 3-.8s2 .8 3 .8c1.4 0 2.8-.9 4-1.5"/><circle cx="10.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
   </defs>
 </svg>
 
-<a class="sr-only" href="#main">Zum Inhalt springen</a>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 
-<!-- ============ Release-Banner ============ -->
+<!-- Release-Banner -->
 <div class="promo">
   <div class="container">
     <span class="pill">Neu</span>
-    <span><strong>ThinkCad 1.3.8</strong> ist da – IR-Wellenformen, IR-Signal-Debugger und ESP32-C3.</span>
-    <a class="btn btn-white btn-sm" href="#download">Jetzt aktualisieren</a>
+    <span><b>ThinkCad 1.3.8</b> mit IR-Signal-Debugger und ESP32-C3</span>
+    <a href="#download">Jetzt aktualisieren →</a>
   </div>
 </div>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>Kostenlos für Schulen</span><span>Kostenlos für Privatnutzer</span><span>Windows &amp; Linux</span><span>Arduino C++ &amp; MicroPython</span><span>59 verdrahtete Beispiele</span><span>8 Sprachen</span><span>100&nbsp;% lokal &amp; offline</span>
-    <span>Kostenlos für Schulen</span><span>Kostenlos für Privatnutzer</span><span>Windows &amp; Linux</span><span>Arduino C++ &amp; MicroPython</span><span>59 verdrahtete Beispiele</span><span>8 Sprachen</span><span>100&nbsp;% lokal &amp; offline</span>
+    <span>Windows &amp; Linux</span><span>Arduino C++ &amp; MicroPython</span><span>59 verdrahtete Beispiele</span><span>8 Sprachen</span><span>100 % offline</span><span>Eine Lizenz für die ganze Schule</span><span>Kostenlos für Privatnutzer</span>
+    <span>Windows &amp; Linux</span><span>Arduino C++ &amp; MicroPython</span><span>59 verdrahtete Beispiele</span><span>8 Sprachen</span><span>100 % offline</span><span>Eine Lizenz für die ganze Schule</span><span>Kostenlos für Privatnutzer</span>
   </div>
 </div>
 
-<!-- ============ Header ============ -->
+<!-- Header -->
 <header class="site-header">
   <div class="container">
     <a class="brand" href="#top" aria-label="ThinkCad Startseite">
-      <img src="assets/img/logo.webp" alt="" width="38" height="38">
-      ThinkCad <small>1.3.8</small>
+      <img src="assets/img/logo.webp" alt="" width="32" height="32">ThinkCad
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
       <div class="nav-drop">
         <button type="button" aria-expanded="false" aria-haspopup="true">Funktionen <svg><use href="#i-chev"/></svg></button>
-        <div class="dropdown" role="menu">
-          <a href="#boards" role="menuitem"><span class="ic"><svg><use href="#i-chip"/></svg></span><span><strong>Boards &amp; Bauteile</strong><span>ESP32, RP2040, STM32, Arduino &amp; Module</span></span></a>
-          <a href="#simulation" role="menuitem"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span><strong>Simulation</strong><span>Echter C++-Compiler, mehrere Boards</span></span></a>
-          <a href="#werkzeuge" role="menuitem"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><strong>Messwerkzeuge</strong><span>Oszilloskop, Logikanalysator, IR-Debugger</span></span></a>
-          <a href="#visual-coding" role="menuitem"><span class="ic"><svg><use href="#i-blocks"/></svg></span><span><strong>Visual Coding</strong><span>Blöcke, die zu Arduino-C++ werden</span></span></a>
-          <a href="#lernen" role="menuitem"><span class="ic"><svg><use href="#i-cap"/></svg></span><span><strong>Lernpfad</strong><span>Geführte Übungen für den Unterricht</span></span></a>
-          <a href="#neuigkeiten" role="menuitem"><span class="ic"><svg><use href="#i-file"/></svg></span><span><strong>Was ist neu</strong><span>Alle Versionshinweise</span></span></a>
+        <div class="dropdown">
+          <a href="#funktionen"><span class="ic"><svg><use href="#i-layers"/></svg></span><span><strong>Überblick</strong><small>Alles, was ThinkCad kann</small></span></a>
+          <a href="#simulation"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span><strong>Simulation</strong><small>Echter C++-Compiler, mehrere Boards</small></span></a>
+          <a href="#werkzeuge"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><strong>Messwerkzeuge</strong><small>Oszilloskop, Logikanalysator, IR</small></span></a>
+          <a href="#funktionen"><span class="ic"><svg><use href="#i-blocks"/></svg></span><span><strong>Visual Coding</strong><small>Blöcke, die zu C++ werden</small></span></a>
+          <a href="#schule"><span class="ic"><svg><use href="#i-cap"/></svg></span><span><strong>Für Schulen</strong><small>Lernpfad und LAN-Zusammenarbeit</small></span></a>
+          <a href="#neuigkeiten"><span class="ic"><svg><use href="#i-file"/></svg></span><span><strong>Was ist neu</strong><small>Versionshinweise</small></span></a>
         </div>
       </div>
       <a href="#preise">Preise</a>
-      <a href="#lernen">Lernen</a>
-      <a href="#nyra">Nyra</a>
+      <a href="#schule">Schulen</a>
+      <a href="#neuigkeiten">Neuigkeiten</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm" href="#preise">Für Unternehmen</a>
+      <a class="btn btn-secondary btn-sm" href="#preise">Lizenz kaufen</a>
       <a class="btn btn-primary btn-sm" href="#download"><svg><use href="#i-download"/></svg>Download</a>
       <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav"><svg><use href="#i-menu"/></svg></button>
     </div>
@@ -101,154 +98,179 @@
 </header>
 
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
-  <a href="#simulation">Funktionen</a>
-  <div class="sub">
-    <a href="#boards">Boards &amp; Bauteile</a>
-    <a href="#werkzeuge">Messwerkzeuge</a>
-    <a href="#visual-coding">Visual Coding</a>
-    <a href="#neuigkeiten">Was ist neu</a>
-  </div>
+  <a href="#funktionen">Funktionen</a>
+  <a href="#werkzeuge">Messwerkzeuge</a>
   <a href="#preise">Preise</a>
-  <a href="#lernen">Lernen</a>
-  <a href="#nyra">Nyra</a>
+  <a href="#schule">Schulen</a>
+  <a href="#neuigkeiten">Neuigkeiten</a>
   <a href="#faq">FAQ</a>
-  <a class="btn btn-primary btn-lg btn-block" href="#download"><svg><use href="#i-download"/></svg>Kostenlos herunterladen</a>
+  <a class="btn btn-primary btn-lg btn-block" href="#download"><svg><use href="#i-download"/></svg>ThinkCad herunterladen</a>
 </nav>
 
 <main id="main">
 
-<!-- ============ Hero ============ -->
+<!-- Hero -->
 <section class="hero" id="top">
   <div class="container">
     <div class="hero-copy">
-      <a class="hero-badge reveal" href="#neuigkeiten"><b>1.3.8</b> IR-Signal-Debugger &amp; ESP32-C3 sind da →</a>
+      <a class="hero-badge reveal" href="#neu"><b>1.3.8</b>IR-Signal-Debugger und ESP32-C3 →</a>
       <h1 class="reveal d1">Die Elektronik-Werkstatt <span class="grad">auf deinem Desktop.</span></h1>
-      <p class="lead reveal d2">Schaltungen bauen, Arduino-C++ oder MicroPython schreiben und alles live simulieren – nativ, schnell und komplett offline. Ganz ohne Bauteile, Lötkolben oder Cloud-Konto.</p>
+      <p class="lead reveal d2">Schaltungen bauen, Arduino-C++ oder MicroPython schreiben und alles live simulieren. Nativ, schnell und komplett offline.</p>
       <div class="hero-ctas reveal d3">
-        <a class="btn btn-primary btn-lg" href="#download"><svg><use href="#i-download"/></svg>Kostenlos herunterladen</a>
-        <a class="btn btn-ghost btn-lg" href="#preise">Editionen vergleichen</a>
+        <a class="btn btn-primary btn-lg" href="#download"><svg><use href="#i-download"/></svg>ThinkCad herunterladen</a>
+        <a class="btn btn-secondary btn-lg" href="#preise">Preise ansehen</a>
       </div>
       <div class="hero-meta reveal d3">
         <span><svg><use href="#i-windows"/></svg>Windows</span>
-        <span><svg><use href="#i-linux"/></svg>Linux (AppImage, .deb, .rpm, Gentoo)</span>
+        <span><svg><use href="#i-linux"/></svg>Linux</span>
         <span><svg><use href="#i-shield"/></svg>Signierte Updates</span>
       </div>
     </div>
-    <div class="hero-shot" id="hero-shot">
-      <div class="hero-glow"></div>
+    <div class="hero-shot reveal">
       <div class="window">
         <div class="window-bar"><i></i><i></i><i></i><em>animation.thinkcad — ThinkCad</em></div>
         <img src="assets/img/hero-dark.webp" alt="ThinkCad im Dark Mode: ESP8266 NodeMCU mit SSD1306-OLED, Verdrahtung und Arduino-Sketch-Editor" width="1440" height="880" fetchpriority="high">
       </div>
+      <div class="hero-fade"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ Boards-Marquee ============ -->
-<section class="boards" id="boards" aria-label="Unterstützte Boards">
-  <p class="label">Unterstützte Mikrocontroller-Familien</p>
+<!-- Boards -->
+<div class="boards" aria-label="Unterstützte Boards">
+  <p>Läuft mit den Boards aus deinem Unterricht und deiner Werkstatt</p>
   <div class="marquee">
     <div class="marquee-track">
       <span class="chip"><svg><use href="#i-chip"/></svg>ESP8266 <small>NodeMCU</small></span>
       <span class="chip"><svg><use href="#i-chip"/></svg>ESP32</span>
       <span class="chip"><svg><use href="#i-chip"/></svg>ESP32-S3</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ESP32-C3 <small>neu</small></span>
+      <span class="chip"><svg><use href="#i-chip"/></svg>ESP32-C3</span>
       <span class="chip"><svg><use href="#i-chip"/></svg>RP2040 <small>Pico</small></span>
       <span class="chip"><svg><use href="#i-chip"/></svg>STM32</span>
       <span class="chip"><svg><use href="#i-chip"/></svg>Arduino Uno R3</span>
       <span class="chip"><svg><use href="#i-chip"/></svg>Arduino Nano</span>
       <span class="chip"><svg><use href="#i-chip"/></svg>ATtiny85</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ESP8266 <small>NodeMCU</small></span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ESP32</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ESP32-S3</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ESP32-C3 <small>neu</small></span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>RP2040 <small>Pico</small></span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>STM32</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>Arduino Uno R3</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>Arduino Nano</span>
-      <span class="chip"><svg><use href="#i-chip"/></svg>ATtiny85</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>ESP8266 <small>NodeMCU</small></span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>ESP32</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>ESP32-S3</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>ESP32-C3</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>RP2040 <small>Pico</small></span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>STM32</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>Arduino Uno R3</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>Arduino Nano</span>
+      <span class="chip" aria-hidden="true"><svg><use href="#i-chip"/></svg>ATtiny85</span>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ============ Willkommen + Neu in 1.3.8 ============ -->
-<section class="section" id="neu">
-  <div class="container welcome-grid">
-    <div class="reveal">
-      <span class="eyebrow">Willkommen, Maker</span>
-      <h2>Von der Idee zur laufenden Schaltung – <span class="accent">in Minuten.</span></h2>
-      <p class="lead">ThinkCad ist ein nativer Simulator in C++20 und Qt&nbsp;6. Er startet sofort, läuft ohne Internet und behält deine Projekte dort, wo sie hingehören: auf deinem Rechner.</p>
-      <div class="hero-ctas" style="justify-content:flex-start">
-        <a class="btn btn-dark" href="#neuigkeiten">Was ist neu</a>
-        <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.8.md">Versionshinweise 1.3.8</a>
-      </div>
-    </div>
-    <article class="release-card reveal d1">
-      <img src="assets/img/ir-debugger.webp" alt="ESP32-C3-IR-Labor mit 16×2-LCD, vier Tastern und IR-Signal-Debugger" loading="lazy" width="1500" height="1000">
-      <div class="body">
+<!-- Neu in 1.3.8 -->
+<section class="section flush" id="neu" style="padding-top:0">
+  <div class="container">
+    <article class="release reveal">
+      <div class="release-copy">
         <span class="tag">Neu in 1.3.8</span>
-        <h3>IR-Wellenformen &amp; ESP32-C3</h3>
-        <ul>
-          <li>Mikrosekundengenaue Trägerbursts – NEC, Samsung, Sony SIRC, RC5, RC6 und Kaseikyo</li>
-          <li>IR-Signal-Debugger mit Träger, Hüllkurve, Zoom und CSV-Export</li>
-          <li>Verdrahtetes ESP32-C3-Labor mit vier IR-LEDs und I²C-LCD</li>
+        <h2>IR-Wellenformen und ESP32-C3</h2>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Mikrosekundengenaue Trägerbursts für NEC, Samsung, Sony SIRC, RC5, RC6 und Kaseikyo</li>
+          <li><svg><use href="#i-check"/></svg>IR-Signal-Debugger mit Träger, Hüllkurve, Zoom und CSV-Export</li>
+          <li><svg><use href="#i-check"/></svg>Verdrahtetes ESP32-C3-Labor mit vier IR-LEDs und I²C-LCD</li>
         </ul>
-        <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/INFRARED.md">IR-Modell im Detail</a>
+        <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.8.md">Versionshinweise lesen</a>
+      </div>
+      <div class="release-media">
+        <div class="window"><img src="assets/img/ir-debugger.webp" alt="ESP32-C3-IR-Labor mit 16×2-LCD, vier Tastern und IR-Signal-Debugger" loading="lazy" width="1500" height="1000"></div>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ============ Drei Säulen ============ -->
-<section class="section soft" style="padding-top:clamp(70px,9vw,120px)">
+<!-- Funktionen (Bento) -->
+<section class="section" id="funktionen">
   <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">Warum ThinkCad</span>
-      <h2>Gebaut für alle, die verstehen wollen, <span class="accent">wie es funktioniert.</span></h2>
+    <div class="section-head reveal">
+      <span class="label">Funktionen</span>
+      <h2>Alles, was du zum Bauen, Programmieren und Verstehen brauchst.</h2>
+      <p class="lead">Ein Werkzeug von der ersten LED bis zum Funkprotokoll. Ohne Konto, ohne Cloud, ohne Bauteile auf dem Tisch.</p>
     </div>
-    <div class="pillars">
-      <article class="pillar reveal">
-        <div class="icon"><svg><use href="#i-bolt"/></svg></div>
-        <h3>Schnell starten</h3>
-        <p>Bauteil per Drag-and-drop platzieren, Pin an Pin ziehen, <kbd>F5</kbd> drücken. Startprojekte und eine Bauteilsuche mit <kbd>Strg</kbd>+<kbd>P</kbd> bringen dich ohne Umwege zum ersten Blinken.</p>
+    <div class="bento">
+      <article class="tile span-4 wide reveal">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-bolt"/></svg></span>
+          <h3>Echte Simulation</h3>
+          <p>Dein Sketch wird mit einem echten C++-Compiler übersetzt. Das elektrische Netz rechnet Spannungen, Pullups und Kurzschlüsse mit.</p>
+        </div>
+        <div class="tile-media"><img src="assets/img/net-highlight.webp" alt="Breadboard-Netz mit Hover-Hervorhebung" loading="lazy" width="1500" height="1000"></div>
       </article>
-      <article class="pillar reveal d1">
-        <div class="icon"><svg><use href="#i-code"/></svg></div>
-        <h3>So tief wie deine Ideen</h3>
-        <p>Echter C++-Compiler, MicroPython pro Board, mehrere Boards mit gemeinsamen Netzen, Quellcode-Debugger und Register-Inspektor – wenn du tiefer gehen willst, geht ThinkCad mit.</p>
+      <article class="tile span-2 reveal d1">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-globe"/></svg></span>
+          <div class="big">8</div>
+          <h3>Sprachen</h3>
+          <div class="lang-list"><span>Deutsch</span><span>English</span><span>Español</span><span>Français</span><span>Italiano</span><span>Português</span><span>Русский</span><span>Українська</span></div>
+        </div>
       </article>
-      <article class="pillar reveal d2">
-        <div class="icon"><svg><use href="#i-shield"/></svg></div>
-        <h3>Kostenlose Updates</h3>
-        <p>Neue Boards, Bauteile und Werkzeuge kommen regelmäßig – direkt in der App. Jeder Download wird per SHA-256 und Sigstore geprüft, mit Sicherung und Wiederherstellung.</p>
+      <article class="tile span-2 reveal">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-code"/></svg></span>
+          <h3>C++ und MicroPython</h3>
+          <p>Pro Board wählbar, auch gleichzeitig in einer Schaltung. Mehrere Boards teilen sich echte GPIO-Netze.</p>
+        </div>
+      </article>
+      <article class="tile span-2 reveal d1">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-blocks"/></svg></span>
+          <h3>Visual Coding</h3>
+          <p>Der Block-Editor erzeugt nachvollziehbaren Arduino-C++-Code. Ideal für den Einstieg in die Programmierung.</p>
+        </div>
+      </article>
+      <article class="tile span-2 reveal d2">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-shield"/></svg></span>
+          <h3>Geprüfte Updates</h3>
+          <p>Neue Versionen kommen direkt in der App, geprüft per SHA-256 und Sigstore, mit Sicherung und Wiederherstellung.</p>
+        </div>
+      </article>
+      <article class="tile span-3 reveal">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-layers"/></svg></span>
+          <h3>59 verdrahtete Beispiele</h3>
+          <p>Jedes Beispiel kommt mit fertiger Schaltung und passendem Sketch. Öffnen, starten, umbauen.</p>
+        </div>
+        <div class="tile-media"><img src="assets/img/servo.webp" alt="Servo-Beispiel mit Arduino Uno" loading="lazy" width="1500" height="1000"></div>
+      </article>
+      <article class="tile span-3 reveal d1">
+        <div class="tile-copy">
+          <span class="ic"><svg><use href="#i-chip"/></svg></span>
+          <h3>Displays, Motoren und Funk</h3>
+          <p>OLED, LCD und TFT, Servos und Schrittmotoren, LoRa, NFC und IR, jeweils mit offen dokumentierten Modellgrenzen.</p>
+        </div>
+        <div class="tile-media"><img src="assets/img/lcd-i2c.webp" alt="Arduino Uno mit 16×2-I²C-LCD" loading="lazy" width="1500" height="1000"></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ Feature-Reihen ============ -->
+<!-- Simulation -->
 <section class="section" id="simulation">
   <div class="container">
-    <div class="feature-row">
+    <div class="feature">
       <div class="feature-copy reveal">
-        <span class="eyebrow">Simulation</span>
-        <h2>Echter Code. <span class="accent">Echte Elektrik.</span></h2>
-        <p class="lead">Dein Sketch wird mit einem echten C++-Compiler übersetzt und läuft in einem eigenen Prozess. Das elektrische Netz rechnet Spannungen, Ströme, Pullups und Kurzschlüsse mit.</p>
+        <span class="label">Simulation</span>
+        <h2>Echter Code. Echte Elektrik.</h2>
+        <p class="lead">Jedes Board bekommt seinen eigenen Sketch und Prozess. Alle laufen gleichzeitig auf gemeinsamen Netzen, und Kurzschlüsse stoppen die Simulation sofort.</p>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Arduino-C++ und MicroPython – auch gleichzeitig in einer Schaltung</li>
-          <li><svg><use href="#i-check"/></svg>Mehrere Boards mit eigenem Sketch und gemeinsamen GPIO-Netzen</li>
           <li><svg><use href="#i-check"/></svg>Live-Tempo von 0,1× bis 10× bei korrekter Sketch-Zeit</li>
           <li><svg><use href="#i-check"/></svg>Diagnosen bei Überstrom, Kurzschluss und falscher Verdrahtung</li>
+          <li><svg><use href="#i-check"/></svg>Sketch per Arduino CLI auf echte Hardware hochladen</li>
         </ul>
-        <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/COMPONENT_SUPPORT.md">Bauteilmodelle &amp; Grenzen</a>
+        <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/COMPONENT_SUPPORT.md">Bauteilmodelle und Grenzen</a>
       </div>
       <div class="feature-media reveal d1">
         <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><em>netz-hervorhebung.thinkcad</em></div>
-          <img src="assets/img/net-highlight.webp" alt="Breadboard-Netz mit Hover-Hervorhebung in ThinkCad" loading="lazy" width="1500" height="1000">
+          <div class="window-bar"><i></i><i></i><i></i><em>arbeitsbereich.thinkcad</em></div>
+          <img src="assets/img/workspace-light.webp" alt="Helle ThinkCad-Oberfläche mit Bauteilliste, Arbeitsfläche und Sketch-Editor" loading="lazy" width="1440" height="880">
         </div>
-        <div class="code-card" aria-hidden="true">
-<span class="k">void</span> <span class="f">setup</span>() {
+        <div class="code-card" aria-hidden="true"><span class="k">void</span> <span class="f">setup</span>() {
   <span class="f">pinMode</span>(LED_BUILTIN, OUTPUT);
 }
 <span class="k">void</span> <span class="f">loop</span>() {
@@ -257,173 +279,179 @@
 }</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="feature-row reverse" id="visual-coding">
+<!-- Messwerkzeuge -->
+<section class="section" id="werkzeuge">
+  <div class="container">
+    <div class="feature reverse">
       <div class="feature-copy reveal">
-        <span class="eyebrow">Visual Coding</span>
-        <h2>Blöcke ziehen. <span class="accent">C++ lernen.</span></h2>
-        <p class="lead">Der native Block-Editor erzeugt nachvollziehbaren Arduino-C++-Code. Ideal für den Einstieg – und der Code bleibt immer sichtbar, damit der Umstieg auf Text leichtfällt.</p>
+        <span class="label">Messwerkzeuge</span>
+        <h2>Messen wie im echten Labor.</h2>
+        <p class="lead">Sieh, was in deiner Schaltung wirklich passiert. Vom seriellen Monitor bis zum Zweikanal-Oszilloskop mit Trigger und Cursorn.</p>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Drei Ansichten für Blöcke und generierten Code</li>
-          <li><svg><use href="#i-check"/></svg>Deterministische Code-Generierung ohne Überraschungen</li>
-          <li><svg><use href="#i-check"/></svg>Manuelle Änderungen werden klar als „nicht synchron“ markiert</li>
+          <li><svg><use href="#i-check"/></svg>Pin-, Register- und Bus-Inspektor zur Laufzeit</li>
+          <li><svg><use href="#i-check"/></svg>Nativer Quellcode-Debugger über GDB</li>
+          <li><svg><use href="#i-check"/></svg>Elektrische Signale und Protokolle klar getrennt</li>
         </ul>
-        <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/VISUAL_CODING.de.md">Anleitung Visual Coding</a>
       </div>
       <div class="feature-media reveal d1">
-        <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><em>arbeitsbereich.thinkcad</em></div>
-          <img src="assets/img/workspace-light.webp" alt="Helle ThinkCad-Oberfläche mit Bauteilliste, Arbeitsfläche und Sketch-Editor" loading="lazy" width="1440" height="880">
+        <div class="tabs" role="tablist" aria-label="Messwerkzeuge">
+          <button type="button" role="tab" id="t-scope" aria-controls="p-scope" aria-selected="true">Oszilloskop</button>
+          <button type="button" role="tab" id="t-logic" aria-controls="p-logic" aria-selected="false" tabindex="-1">Logikanalysator</button>
+          <button type="button" role="tab" id="t-plot" aria-controls="p-plot" aria-selected="false" tabindex="-1">Serieller Plotter</button>
+          <button type="button" role="tab" id="t-ir" aria-controls="p-ir" aria-selected="false" tabindex="-1">IR-Debugger</button>
+        </div>
+        <div class="tab-panel" id="p-scope" role="tabpanel" aria-labelledby="t-scope">
+          <div class="window"><img src="assets/img/scope.webp" alt="Oszilloskop mit Trigger, Math-Kanal und Cursorn" loading="lazy" width="1500" height="1000"></div>
+          <p class="tab-caption">Zwei Kanäle, auswählbare Trigger, Math-Kanal, Cursor und begrenzte Aufzeichnung.</p>
+        </div>
+        <div class="tab-panel" id="p-logic" role="tabpanel" aria-labelledby="t-logic" hidden>
+          <div class="window"><img src="assets/img/logic-analyzer.webp" alt="Logikanalysator mit UART-Decoder" loading="lazy" width="1500" height="1000"></div>
+          <p class="tab-caption">Digitale Signale aufzeichnen und UART-Daten dekodieren.</p>
+        </div>
+        <div class="tab-panel" id="p-plot" role="tabpanel" aria-labelledby="t-plot" hidden>
+          <div class="window"><img src="assets/img/serial-plotter.webp" alt="Serieller Plotter mit Sinuskurve" loading="lazy" width="1000" height="500"></div>
+          <p class="tab-caption">Ausgaben lesen, Werte senden und Messreihen live als Kurve sehen.</p>
+        </div>
+        <div class="tab-panel" id="p-ir" role="tabpanel" aria-labelledby="t-ir" hidden>
+          <div class="window"><img src="assets/img/ir-debugger.webp" alt="IR-Signal-Debugger" loading="lazy" width="1500" height="1000"></div>
+          <p class="tab-caption">38-kHz-Träger, Hüllkurve und Ausgang im Mikrosekunden-Zoom, mit CSV-Export.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Zahlen ============ -->
-<section class="dark section-sm">
+<!-- Kennzahlen -->
+<section class="section" style="padding-block:var(--s-11)">
   <div class="container">
-    <div class="stats">
-      <div class="stat reveal"><b data-count="59">59</b><span>verdrahtete Beispielprojekte</span></div>
-      <div class="stat reveal d1"><b data-count="8">8</b><span>Oberflächensprachen</span></div>
-      <div class="stat reveal d2"><b>2</b><span>Sprachen: C++ &amp; MicroPython</span></div>
-      <div class="stat reveal d3"><b>0&nbsp;€</b><span>für Schulen &amp; Privatnutzer</span></div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="59">59</b><span>verdrahtete Beispielprojekte</span></div>
+      <div class="stat"><b data-count="8">8</b><span>Oberflächensprachen</span></div>
+      <div class="stat"><b>2</b><span>Sprachen: C++ und MicroPython</span></div>
+      <div class="stat"><b>1</b><span>Lizenz für die ganze Schule oder Firma</span></div>
     </div>
   </div>
 </section>
 
-<!-- ============ Messwerkzeuge ============ -->
-<section class="section dark" id="werkzeuge" style="padding-top:clamp(60px,8vw,110px)">
+<!-- Schule -->
+<section class="section" id="schule">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Mess- &amp; Debug-Werkzeuge</span>
-      <h2>Sieh, was in deiner Schaltung <span class="accent">wirklich passiert.</span></h2>
-      <p class="lead">Ein komplettes Labor auf dem Bildschirm – vom seriellen Monitor bis zum Zweikanal-Oszilloskop mit Trigger und Cursorn.</p>
-    </div>
-    <div class="tools">
-      <article class="tool reveal">
-        <img src="assets/img/scope.webp" alt="Oszilloskop mit Trigger, Mathematik und Cursorn" loading="lazy" width="1500" height="1000">
-        <div class="body"><h3>Oszilloskop</h3><p>Zwei Kanäle, auswählbare Trigger, Math-Kanal, Cursor und begrenzte Aufzeichnung.</p></div>
-      </article>
-      <article class="tool reveal d1">
-        <img src="assets/img/logic-analyzer.webp" alt="Logikanalysator mit UART-Decoder" loading="lazy" width="1500" height="1000">
-        <div class="body"><h3>Logikanalysator</h3><p>Digitale Signale aufzeichnen und UART-Daten dekodieren – getrennt von modellierten Protokolltransaktionen.</p></div>
-      </article>
-      <article class="tool reveal d2">
-        <img src="assets/img/serial-plotter.webp" alt="Serieller Plotter mit Sinuskurve" loading="lazy" width="1000" height="500">
-        <div class="body"><h3>Serieller Monitor &amp; Plotter</h3><p>Ausgaben lesen, Werte senden und Messreihen live als Kurve sehen.</p></div>
-      </article>
-      <article class="tool reveal">
-        <img src="assets/img/ir-debugger.webp" alt="IR-Signal-Debugger" loading="lazy" width="1500" height="1000">
-        <div class="body"><h3>IR-Signal-Debugger</h3><p>38-kHz-Träger, Hüllkurve und Ausgang im Mikrosekunden-Zoom, mit CSV-Export.</p></div>
-      </article>
-      <article class="tool reveal d1">
-        <img src="assets/img/lcd-i2c.webp" alt="Arduino Uno mit 16×2-I²C-LCD" loading="lazy" width="1500" height="1000">
-        <div class="body"><h3>Displays &amp; Inspektoren</h3><p>LCDs, OLEDs und TFTs live – dazu Pin-, Register- und Bus-Inspektor zur Laufzeit.</p></div>
-      </article>
-      <article class="tool reveal d2">
-        <img src="assets/img/servo.webp" alt="Servo-Sweep mit Arduino Uno" loading="lazy" width="1500" height="1000">
-        <div class="body"><h3>Motoren &amp; Quellcode-Debugger</h3><p>Servos, Schrittmotoren und Relais bewegen – und den Sketch nativ über GDB debuggen.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Lernpfad ============ -->
-<section class="section soft" id="lernen">
-  <div class="container">
-    <div class="feature-row">
+    <div class="feature">
       <div class="feature-copy reveal">
-        <span class="eyebrow">Für Schule &amp; Unterricht</span>
-        <h2>Lernen, <span class="accent">Schritt für Schritt.</span></h2>
-        <p class="lead">Ein eingebauter Lernpfad führt durch geprüfte Übungen – vom ersten Stromkreis bis zu Sensoren und Displays. Der Fortschritt wird gespeichert, neue Schritte werden freigeschaltet.</p>
+        <span class="label">Für Schulen</span>
+        <h2>Gemacht für den Unterricht.</h2>
+        <p class="lead">Eine Lizenz deckt die ganze Schule ab. ThinkCad läuft offline in jedem Schulnetz, ohne Schülerkonten und ohne Cloud.</p>
         <ul class="checks">
           <li><svg><use href="#i-check"/></svg>Lernprojekte mit Lernziel und erwartetem Verhalten</li>
-          <li><svg><use href="#i-check"/></svg>Lokale LAN-Zusammenarbeit – ohne Konto, ohne Server</li>
+          <li><svg><use href="#i-check"/></svg>Lokale LAN-Zusammenarbeit ohne zentralen Server</li>
           <li><svg><use href="#i-check"/></svg>Passwortgeschützte Share- und QR-Codes zum Austauschen</li>
-          <li><svg><use href="#i-check"/></svg>Deutsch, Englisch, Russisch, Ukrainisch, Spanisch, Französisch, Italienisch und Portugiesisch</li>
+          <li><svg><use href="#i-check"/></svg>Deutsches Handbuch und Oberfläche in 8 Sprachen</li>
         </ul>
-        <a class="btn btn-dark" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.de.md">Zum Handbuch</a>
+        <div class="hero-ctas" style="justify-content:flex-start;margin-top:var(--s-3)">
+          <a class="btn btn-primary" href="#preise">Schullizenz ansehen</a>
+          <a class="btn btn-secondary" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.de.md">Handbuch</a>
+        </div>
       </div>
       <div class="feature-media reveal d1">
         <div class="window">
           <div class="window-bar"><i></i><i></i><i></i><em>Lernpfad – Elektronik Schritt für Schritt</em></div>
-          <img src="assets/img/learning.webp" alt="Lernpfad in ThinkCad mit Lektion „Dein erster Stromkreis“" loading="lazy" width="1400" height="950">
+          <img src="assets/img/learning.webp" alt="Lernpfad in ThinkCad" loading="lazy" width="1400" height="950">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Preise / Editionen ============ -->
+<!-- Preise -->
 <section class="section" id="preise">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">Editionen &amp; Preise</span>
-      <h2>Voller Funktionsumfang. <span class="accent">Für alle.</span></h2>
-      <p class="lead">Schulen und Privatnutzer bekommen ThinkCad komplett kostenlos – ohne Einschränkungen. Unternehmen unterstützen die Weiterentwicklung mit einer fairen Lizenz.</p>
+      <span class="label">Preise</span>
+      <h2>Eine Lizenz. Die ganze Organisation.</h2>
+      <p class="lead">Jede Lizenz gilt für eine komplette Schule oder Firma, mit unbegrenzt vielen Arbeitsplätzen. Privat bleibt ThinkCad kostenlos.</p>
+      <div class="billing" role="group" aria-label="Abrechnungszeitraum">
+        <button type="button" data-billing="quarter" aria-pressed="true">Pro Quartal</button>
+        <button type="button" data-billing="year" aria-pressed="false">Pro Jahr</button>
+      </div>
     </div>
+
     <div class="pricing">
       <article class="plan reveal">
-        <div class="plan-icon"><svg><use href="#i-user"/></svg></div>
-        <h3>Privat</h3>
-        <p class="for">Für Maker, Bastler und alle, die zu Hause lernen.</p>
-        <div class="price"><b>0&nbsp;€</b><span>für immer</span></div>
-        <p class="price-note">Keine Registrierung nötig</p>
+        <div class="plan-head">
+          <div class="row"><h3>Privat</h3></div>
+          <p>Für Maker und Bastler, die zu Hause lernen.</p>
+        </div>
+        <div class="price">
+          <div class="amount"><b>0 €</b><span class="per">dauerhaft</span></div>
+          <span class="note">Keine Registrierung nötig</span>
+        </div>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Alle Boards, Bauteile und Werkzeuge</li>
-          <li><svg><use href="#i-check"/></svg>C++ &amp; MicroPython</li>
+          <li><svg><use href="#i-check"/></svg>Voller Funktionsumfang</li>
           <li><svg><use href="#i-check"/></svg>Alle 59 Beispielprojekte</li>
           <li><svg><use href="#i-check"/></svg>Kostenlose Updates</li>
+          <li><svg><use href="#i-check"/></svg>Nur private, nicht-kommerzielle Nutzung</li>
         </ul>
-        <a class="btn btn-ghost btn-block" href="#download">Kostenlos herunterladen</a>
+        <a class="btn btn-secondary btn-block" href="#download">Herunterladen</a>
       </article>
+
       <article class="plan featured reveal d1">
-        <span class="ribbon">Beliebt im Unterricht</span>
-        <div class="plan-icon"><svg><use href="#i-cap"/></svg></div>
-        <h3>Schule</h3>
-        <p class="for">Für Schulen, Berufskollegs, Lehrkräfte und Schüler.</p>
-        <div class="price"><b>0&nbsp;€</b><span>für die ganze Klasse</span></div>
-        <p class="price-note">Unbegrenzt viele Arbeitsplätze</p>
+        <div class="plan-head">
+          <div class="row"><h3>Schule</h3><span class="badge">Für den Unterricht</span></div>
+          <p>Eine Lizenz für die gesamte Schule.</p>
+        </div>
+        <div class="price">
+          <div class="amount"><b data-quarter="60 €" data-year="240 €">60 €</b><span class="per" data-quarter="pro Quartal" data-year="pro Jahr">pro Quartal</span></div>
+          <span class="note" data-quarter="entspricht 240 € pro Jahr" data-year="entspricht 60 € pro Quartal">entspricht 240 € pro Jahr</span>
+        </div>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Voller Funktionsumfang</li>
-          <li><svg><use href="#i-check"/></svg>Lernpfad mit geprüften Übungen</li>
+          <li><svg><use href="#i-check"/></svg>Unbegrenzt viele Arbeitsplätze, Lehrkräfte und Schüler</li>
+          <li><svg><use href="#i-check"/></svg>Lernpfad und alle Beispielprojekte</li>
           <li><svg><use href="#i-check"/></svg>LAN-Zusammenarbeit ohne Server</li>
-          <li><svg><use href="#i-check"/></svg>Offline – ideal für Schulnetze</li>
+          <li><svg><use href="#i-check"/></svg>Updates inklusive</li>
         </ul>
-        <a class="btn btn-primary btn-block" href="#download">Für die Schule herunterladen</a>
+        <a class="btn btn-primary btn-block" href="#kontakt" data-contact="Schullizenz">Schullizenz anfragen</a>
       </article>
+
       <article class="plan reveal d2">
-        <div class="plan-icon"><svg><use href="#i-building"/></svg></div>
-        <h3>Unternehmen</h3>
-        <p class="for">Für Firmen, Entwicklungsteams und kommerzielle Nutzung.</p>
-        <div class="price"><b>19,99&nbsp;€</b><span>pro Person</span></div>
-        <p class="price-note">zzgl. gesetzlicher MwSt.</p>
+        <div class="plan-head">
+          <div class="row"><h3>Unternehmen</h3></div>
+          <p>Eine Lizenz für die gesamte Firma.</p>
+        </div>
+        <div class="price">
+          <div class="amount"><b data-quarter="70 €" data-year="280 €">70 €</b><span class="per" data-quarter="pro Quartal" data-year="pro Jahr">pro Quartal</span></div>
+          <span class="note" data-quarter="entspricht 280 € pro Jahr" data-year="entspricht 70 € pro Quartal">entspricht 280 € pro Jahr</span>
+        </div>
         <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Unbegrenzt viele Mitarbeitende</li>
           <li><svg><use href="#i-check"/></svg>Kommerzielle Nutzungsrechte</li>
-          <li><svg><use href="#i-check"/></svg>Voller Funktionsumfang</li>
-          <li><svg><use href="#i-check"/></svg>Windows-Installer &amp; Linux-Pakete</li>
+          <li><svg><use href="#i-check"/></svg>Updates inklusive</li>
           <li><svg><use href="#i-check"/></svg>Direkter Kontakt zum Entwicklerteam</li>
         </ul>
-        <a class="btn btn-dark btn-block" href="#kontakt" data-contact>Lizenz anfragen</a>
+        <a class="btn btn-secondary btn-block" href="#kontakt" data-contact="Firmenlizenz">Firmenlizenz anfragen</a>
       </article>
     </div>
 
+    <p class="license-note reveal"><svg><use href="#i-key"/></svg>Eine Lizenz gilt für alle Standorte, Räume und Geräte einer Schule bzw. Firma.</p>
+
     <details class="compare reveal">
-      <summary>Editionen im Detail vergleichen</summary>
+      <summary>Alle Leistungen vergleichen</summary>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Funktion</th><th>Privat</th><th>Schule</th><th>Unternehmen</th></tr></thead>
+          <thead><tr><th scope="col">Leistung</th><th scope="col">Privat</th><th scope="col">Schule</th><th scope="col">Unternehmen</th></tr></thead>
           <tbody>
-            <tr><td>Alle Boards &amp; Bauteile</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Arduino-C++ &amp; MicroPython</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Oszilloskop, Logikanalysator, IR-Debugger</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Visual Coding (Block-Editor)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Lernpfad &amp; Beispielprojekte</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>LAN-Zusammenarbeit &amp; Share-Codes</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Signierte In-App-Updates</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Lizenz gilt für</td><td>1 Person</td><td>Ganze Schule</td><td>Ganze Firma</td></tr>
+            <tr><td>Arbeitsplätze</td><td>Privat</td><td>Unbegrenzt</td><td>Unbegrenzt</td></tr>
+            <tr><td>Alle Boards und Bauteile</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Arduino-C++ und MicroPython</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Messwerkzeuge und Debugger</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Lernpfad und Beispielprojekte</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Einsatz im Unterricht</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td></tr>
             <tr><td>Kommerzielle Nutzung</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
-            <tr><td>Preis</td><td><b>0 €</b></td><td><b>0 €</b></td><td><b>19,99 € / Person</b></td></tr>
+            <tr><td>Preis pro Quartal</td><td>0 €</td><td>60 €</td><td>70 €</td></tr>
+            <tr><td>Preis pro Jahr</td><td>0 €</td><td>240 €</td><td>280 €</td></tr>
           </tbody>
         </table>
       </div>
@@ -431,15 +459,15 @@
   </div>
 </section>
 
-<!-- ============ Nyra ============ -->
-<section class="section dark nyra" id="nyra">
+<!-- Nyra -->
+<section class="section nyra" id="nyra">
   <div class="container nyra-grid">
-    <div class="reveal">
-      <span class="eyebrow">Triff Nyra</span>
-      <h2>Dein Maskottchen mit <span class="accent">Schraubenschlüssel.</span></h2>
-      <div class="speech">„Kurzschluss an <b>GND</b>? Kein Problem – ich zeig dir, wo’s hakt!“</div>
-      <p class="lead">Nyra ist das Gesicht von ThinkCad. Zusammen mit dem Quak-Assistenten erklärt sie elektrische Diagnosemeldungen und zeigt dir auf Wunsch genau die betroffene Stelle – vollständig lokal und regelbasiert.</p>
-      <a class="btn btn-primary" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/QUACK_ASSISTANT.md">Assistenten kennenlernen</a>
+    <div class="nyra-copy reveal">
+      <span class="label" style="color:var(--violet)">Triff Nyra</span>
+      <h2>Das Gesicht von ThinkCad.</h2>
+      <div class="speech">„Kurzschluss an <b>GND</b>? Kein Problem, ich zeig dir, wo’s hakt!“</div>
+      <p class="lead">Zusammen mit dem Quak-Assistenten erklärt Nyra elektrische Diagnosemeldungen und zeigt dir auf Wunsch genau die betroffene Stelle. Vollständig lokal und regelbasiert.</p>
+      <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/QUACK_ASSISTANT.md">Den Assistenten kennenlernen</a>
     </div>
     <div class="nyra-art reveal d1">
       <img src="assets/img/nyra.webp" alt="Nyra, das ThinkCad-Maskottchen: Elfe mit langen lila Haaren, Brille und Schraubenschlüssel" loading="lazy" width="876" height="900">
@@ -447,97 +475,93 @@
   </div>
 </section>
 
-<!-- ============ Neuigkeiten ============ -->
-<section class="section soft" id="neuigkeiten">
+<!-- Beispielprojekte -->
+<section class="section">
   <div class="container">
-    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;max-width:none;flex-wrap:wrap">
-      <div style="max-width:700px">
-        <span class="eyebrow">Neuigkeiten</span>
+    <div class="section-head reveal">
+      <span class="label">Beispielprojekte</span>
+      <h2>Öffnen, starten, verstehen.</h2>
+      <p class="lead">Jedes der 59 Beispiele kommt komplett verdrahtet mit passendem Sketch. Eine Auswahl:</p>
+    </div>
+    <div class="projects reveal">
+      <div class="project"><div><strong>IR-Labor mit vier Fernbedienungen</strong><span>IR-LEDs, Taster und 16×2-I²C-LCD</span></div><span class="board">ESP32-C3</span></div>
+      <div class="project"><div><strong>LoRa-Paketfunk</strong><span>Sender und Empfänger mit SX1276</span></div><span class="board">ESP32</span></div>
+      <div class="project"><div><strong>NFC-Tag-Emulation</strong><span>Ein Board liest, eins emuliert</span></div><span class="board">ESP32</span></div>
+      <div class="project"><div><strong>OLED-Animation</strong><span>PROGMEM-Frames auf dem SSD1306</span></div><span class="board">ESP8266</span></div>
+      <div class="project"><div><strong>MIDI-Keyboard</strong><span>Tasten, Encoder und serielles MIDI</span></div><span class="board">Arduino Uno</span></div>
+      <div class="project"><div><strong>Wetterstation</strong><span>BME280-Messwerte über I²C</span></div><span class="board">RP2040 Pico</span></div>
+      <div class="project"><div><strong>Schrittmotor mit Beschleunigung</strong><span>A4988- und ULN2003-Treiber</span></div><span class="board">Arduino Uno</span></div>
+      <div class="project"><div><strong>Lagesensor</strong><span>MPU6050-Beschleunigung und Gyro</span></div><span class="board">ESP32-S3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Neuigkeiten -->
+<section class="section" id="neuigkeiten">
+  <div class="container">
+    <div class="section-head split reveal">
+      <div>
+        <span class="label">Neuigkeiten</span>
         <h2>Was es Neues gibt</h2>
       </div>
-      <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/releases">Alle Releases</a>
+      <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/releases">Alle Releases</a>
     </div>
     <div class="news">
       <article class="news-card reveal">
         <img src="assets/img/ir-debugger.webp" alt="" loading="lazy" width="1500" height="1000">
         <div class="body">
-          <time datetime="2026-10-22">22. Oktober 2026 · v1.3.8</time>
+          <time datetime="2026-10-22">22. Oktober 2026 · Version 1.3.8</time>
           <h3>IR-Wellenformen und ESP32-C3</h3>
-          <p>Mikrosekundengenaue IR-Sendungen, ein neuer IR-Signal-Debugger und ein komplett verdrahtetes ESP32-C3-Labor.</p>
-          <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.8.md">Weiterlesen</a>
+          <p>Mikrosekundengenaue IR-Sendungen, ein neuer IR-Signal-Debugger und ein verdrahtetes ESP32-C3-Labor.</p>
+          <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.8.md">Weiterlesen</a>
         </div>
       </article>
       <article class="news-card reveal d1">
         <img src="assets/img/nfc.webp" alt="" loading="lazy" width="1500" height="1000">
         <div class="body">
-          <time datetime="2026-10-21">21. Oktober 2026 · v1.3.7</time>
+          <time datetime="2026-10-21">21. Oktober 2026 · Version 1.3.7</time>
           <h3>Funk, NFC und Akkus</h3>
-          <p>17 neue Katalogeinträge: LoRa- und CC1101-Pakete, CAN-Loopback, NFC-Tag-Emulation und Akkus mit USB-C-Ladeaufbau.</p>
-          <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.7.md">Weiterlesen</a>
+          <p>17 neue Katalogeinträge, darunter LoRa- und CC1101-Pakete, CAN-Loopback, NFC-Tag-Emulation und Akkus mit USB-C-Ladeaufbau.</p>
+          <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.7.md">Weiterlesen</a>
         </div>
       </article>
       <article class="news-card reveal d2">
         <img src="assets/img/lcd-i2c.webp" alt="" loading="lazy" width="1500" height="1000">
         <div class="body">
-          <time datetime="2026-10-20">20. Oktober 2026 · v1.3.6</time>
-          <h3>Updater-Reparatur &amp; Halloween-Theme</h3>
-          <p>Robusterer Windows-Updater, neues Spinnenchip-Logo und ein optionales Theme in dunklem Violett und Orange.</p>
-          <a class="link-arrow" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.6.md">Weiterlesen</a>
+          <time datetime="2026-10-20">20. Oktober 2026 · Version 1.3.6</time>
+          <h3>Updater-Reparatur und Halloween-Theme</h3>
+          <p>Robusterer Windows-Updater, neues Spinnenchip-Logo und ein optionales Theme in Violett und Orange.</p>
+          <a class="link" href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/RELEASE_NOTES_1.3.6.md">Weiterlesen</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ Gebaut in ThinkCad ============ -->
-<section class="section dark">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Gebaut in ThinkCad</span>
-      <h2>Projekte, die <span class="accent">sofort laufen.</span></h2>
-      <p class="lead">Jedes Beispiel kommt komplett verdrahtet mit passendem Sketch. Öffnen, starten, verstehen – und dann umbauen.</p>
-    </div>
-    <div class="projects">
-      <div class="project reveal"><span class="idx">01</span><div><strong>IR-Labor mit vier Fernbedienungen</strong><span>IR-LEDs, Taster und 16×2-I²C-LCD</span></div><span class="board">ESP32-C3</span></div>
-      <div class="project reveal"><span class="idx">02</span><div><strong>LoRa-Paketfunk</strong><span>Sender und Empfänger mit SX1276</span></div><span class="board">ESP32</span></div>
-      <div class="project reveal"><span class="idx">03</span><div><strong>NFC-Tag-Emulation</strong><span>Zwei Boards, eins liest, eins emuliert</span></div><span class="board">ESP32</span></div>
-      <div class="project reveal"><span class="idx">04</span><div><strong>OLED-Animation</strong><span>PROGMEM-Frames auf dem SSD1306</span></div><span class="board">ESP8266</span></div>
-      <div class="project reveal"><span class="idx">05</span><div><strong>MIDI-Keyboard &amp; DJ-Controller</strong><span>Tasten, Encoder und serielles MIDI</span></div><span class="board">Arduino Uno</span></div>
-      <div class="project reveal"><span class="idx">06</span><div><strong>Wetterstation</strong><span>BME280-Messwerte über I²C</span></div><span class="board">RP2040 Pico</span></div>
-      <div class="project reveal"><span class="idx">07</span><div><strong>Schrittmotor mit Beschleunigung</strong><span>A4988- und ULN2003-Treiber</span></div><span class="board">Arduino Uno</span></div>
-      <div class="project reveal"><span class="idx">08</span><div><strong>Lagesensor</strong><span>MPU6050-Beschleunigung &amp; Gyro</span></div><span class="board">ESP32-S3</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Download ============ -->
+<!-- Download -->
 <section class="section" id="download">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Download</span>
-      <h2>Hol dir ThinkCad <span class="accent">1.3.8.</span></h2>
+      <span class="label">Download</span>
+      <h2>ThinkCad 1.3.8 herunterladen</h2>
       <p class="lead">Native Pakete für Windows und Linux, inklusive Compiler. macOS wird derzeit nicht unterstützt.</p>
     </div>
     <div class="dl-grid">
       <div class="dl-main reveal">
         <div class="os-switch" role="tablist" aria-label="Betriebssystem">
           <button type="button" role="tab" aria-selected="true" aria-controls="os-win" id="tab-win">Windows</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="os-linux" id="tab-linux">Linux</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="os-linux" id="tab-linux" tabindex="-1">Linux</button>
         </div>
         <div class="os-panel" id="os-win" role="tabpanel" aria-labelledby="tab-win">
           <h3>ThinkCad für Windows</h3>
-          <p>Installer mit Qt, Sketch-Compiler, Python und GDB. Updates kommen danach automatisch und geprüft.</p>
-          <div class="btn-row">
-            <a class="btn btn-white btn-lg" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-Setup-1.3.8.exe"><svg><use href="#i-windows"/></svg>Installer herunterladen</a>
-          </div>
+          <p>Installer mit Qt, Sketch-Compiler, Python und GDB. Danach kommen Updates automatisch und geprüft.</p>
+          <a class="btn btn-light btn-lg" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-Setup-1.3.8.exe"><svg><use href="#i-windows"/></svg>Installer herunterladen</a>
           <small>ThinkCad-Setup-1.3.8.exe · 64-Bit</small>
         </div>
         <div class="os-panel" id="os-linux" role="tabpanel" aria-labelledby="tab-linux" hidden>
           <h3>ThinkCad für Linux</h3>
           <p>Das portable AppImage läuft auf den meisten Distributionen und aktualisiert sich atomar mit Sicherung.</p>
-          <div class="btn-row">
-            <a class="btn btn-white btn-lg" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-1.3.8-x86_64.AppImage"><svg><use href="#i-linux"/></svg>AppImage herunterladen</a>
-          </div>
+          <a class="btn btn-light btn-lg" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-1.3.8-x86_64.AppImage"><svg><use href="#i-linux"/></svg>AppImage herunterladen</a>
           <small>ThinkCad-1.3.8-x86_64.AppImage · x86_64</small>
         </div>
       </div>
@@ -546,48 +570,51 @@
         <a class="dl-item" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-1.3.8-Fedora44-x86_64.rpm"><span class="ic"><svg><use href="#i-box"/></svg></span><span><strong>Fedora</strong><span>.rpm-Paket für Fedora 44</span></span><span class="go">↓</span></a>
         <a class="dl-item" href="https://github.com/Lyvt-Dev/ThinkCad#readme"><span class="ic"><svg><use href="#i-linux"/></svg></span><span><strong>Gentoo</strong><span>Overlay mit Portage-Anleitung</span></span><span class="go">→</span></a>
         <a class="dl-item" href="https://github.com/Lyvt-Dev/ThinkCad/releases/download/v1.3.8/ThinkCad-1.3.8-Linux-x86_64.tar.gz"><span class="ic"><svg><use href="#i-file"/></svg></span><span><strong>Linux-Archiv</strong><span>.tar.gz zum Entpacken</span></span><span class="go">↓</span></a>
-        <a class="dl-item" href="https://github.com/Lyvt-Dev/ThinkCad/releases/tag/v1.3.8"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><strong>Prüfsummen &amp; Signaturen</strong><span>SHA-256 und Sigstore auf GitHub</span></span><span class="go">→</span></a>
+        <a class="dl-item" href="https://github.com/Lyvt-Dev/ThinkCad/releases/tag/v1.3.8"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><strong>Prüfsummen und Signaturen</strong><span>SHA-256 und Sigstore</span></span><span class="go">→</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section soft" id="faq" style="padding-top:clamp(70px,9vw,120px)">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">FAQ</span>
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container faq-grid">
+    <div class="section-head reveal">
+      <span class="label">FAQ</span>
       <h2>Häufige Fragen</h2>
+      <p class="lead">Deine Frage ist nicht dabei? Schreib uns über GitHub.</p>
     </div>
-    <div class="faq reveal">
-      <details><summary>Ist ThinkCad wirklich kostenlos?</summary><p>Ja – für Schulen und private Nutzer mit vollem Funktionsumfang und ohne Zeitlimit. Nur Unternehmen benötigen eine Lizenz für 19,99&nbsp;€ pro Person.</p></details>
+    <div class="faq reveal d1">
+      <details><summary>Was kostet ThinkCad?</summary><p>Für Privatnutzer ist ThinkCad kostenlos. Schulen zahlen 60 € pro Quartal (240 € pro Jahr), Unternehmen 70 € pro Quartal (280 € pro Jahr).</p></details>
+      <details><summary>Wofür gilt eine Lizenz?</summary><p>Eine Schul- oder Firmenlizenz gilt für die gesamte Organisation, mit unbegrenzt vielen Arbeitsplätzen, Räumen und Geräten. Du brauchst also keine Einzellizenzen pro Person oder Rechner.</p></details>
       <details><summary>Brauche ich ein Konto oder Internet?</summary><p>Nein. ThinkCad läuft komplett lokal. Internet brauchst du nur für Updates oder um Bibliotheken aus dem Katalog zu installieren.</p></details>
       <details><summary>Welche Betriebssysteme werden unterstützt?</summary><p>Windows und Linux (AppImage, .deb, .rpm, Gentoo-Overlay und Quellcode). macOS wird derzeit nicht unterstützt.</p></details>
-      <details><summary>Ist das eine vollständige Hardware-Emulation?</summary><p>ThinkCad simuliert die Arduino-API mit einem echten Compiler und einem eigenen elektrischen Modell. Es ist keine zyklengenaue CPU-Emulation und keine vollständige SPICE-Engine. Die genauen Modellgrenzen sind für jedes Bauteil offen dokumentiert.</p></details>
-      <details><summary>Kann ich meinen Code auf echte Hardware laden?</summary><p>Ja. Über die Arduino-CLI-Anbindung lässt sich ein Sketch echt kompilieren und auf ein angeschlossenes Board hochladen.</p></details>
+      <details><summary>Ist das eine vollständige Hardware-Emulation?</summary><p>ThinkCad simuliert die Arduino-API mit einem echten Compiler und einem eigenen elektrischen Modell. Es ist keine zyklengenaue CPU-Emulation und keine vollständige SPICE-Engine. Die Modellgrenzen sind für jedes Bauteil offen dokumentiert.</p></details>
+      <details><summary>Kann ich meinen Code auf echte Hardware laden?</summary><p>Ja. Über die Arduino-CLI-Anbindung lässt sich ein Sketch kompilieren und auf ein angeschlossenes Board hochladen.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ Abschluss-CTA ============ -->
-<section class="section cta-final dark" id="kontakt">
+<!-- Abschluss -->
+<section class="section cta-final" id="kontakt">
   <div class="container">
-    <span class="eyebrow reveal">Bereit?</span>
-    <h2 class="reveal d1">Starte dein erstes Projekt – <span class="accent">heute.</span></h2>
-    <p class="lead reveal d2">Download, installieren, <kbd>F5</kbd>. Deine erste LED blinkt in weniger als einer Minute.</p>
-    <div class="hero-ctas reveal d3">
-      <a class="btn btn-primary btn-lg" href="#download"><svg><use href="#i-download"/></svg>Kostenlos herunterladen</a>
+    <div class="hero-copy">
+      <h2 class="reveal">Starte dein erstes Projekt heute.</h2>
+      <p class="lead reveal d1">Herunterladen, installieren, <kbd>F5</kbd> drücken. Deine erste LED blinkt in weniger als einer Minute.</p>
+      <div class="hero-ctas reveal d2">
+        <a class="btn btn-primary btn-lg" href="#download"><svg><use href="#i-download"/></svg>ThinkCad herunterladen</a>
+      </div>
     </div>
     <div class="cta-split">
       <div class="cta-box reveal">
-        <h3>Für Unternehmen</h3>
-        <p>Lizenzen für dein Team, kommerzielle Nutzung und direkter Draht zu den Entwicklern.</p>
-        <a class="btn btn-white" href="https://github.com/Lyvt-Dev" data-contact>Lizenz anfragen</a>
+        <h3>Lizenz für Schule oder Firma</h3>
+        <p>Eine Lizenz für die ganze Organisation. Schreib uns, und wir schicken dir ein Angebot.</p>
+        <a class="btn btn-light" href="https://github.com/Lyvt-Dev" data-contact="Lizenz">Lizenz anfragen</a>
       </div>
       <div class="cta-box reveal d1">
         <h3>Mitmachen</h3>
         <p>Fehler gefunden oder eine Idee für ein neues Bauteil? Das Projekt lebt auf GitHub.</p>
-        <a class="btn btn-ghost" href="https://github.com/Lyvt-Dev/ThinkCad/issues"><svg><use href="#i-github"/></svg>Zu GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/Lyvt-Dev/ThinkCad/issues"><svg><use href="#i-github"/></svg>Zu GitHub</a>
       </div>
     </div>
   </div>
@@ -595,35 +622,32 @@
 
 </main>
 
-<!-- ============ Footer ============ -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#top" style="color:#fff"><img src="assets/img/logo.webp" alt="" width="38" height="38">ThinkCad</a>
-        <p>Der native Elektronik- und Arduino-Simulator für Windows und Linux. Von Schülern entwickelt, für alle, die verstehen wollen.</p>
+        <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="" width="32" height="32">ThinkCad</a>
+        <p>Der native Elektronik- und Arduino-Simulator für Windows und Linux. Von Schülern entwickelt.</p>
         <div class="socials">
           <a href="https://github.com/Lyvt-Dev/ThinkCad" aria-label="ThinkCad auf GitHub"><svg><use href="#i-github"/></svg></a>
-          <a href="#" aria-label="Teilen" data-share><svg><use href="#i-share"/></svg></a>
+          <a href="#" aria-label="Seite teilen" data-share><svg><use href="#i-share"/></svg></a>
         </div>
       </div>
       <div>
-        <h4>ThinkCad</h4>
+        <h4>Produkt</h4>
         <ul>
-          <li><a href="#simulation">Funktionen</a></li>
+          <li><a href="#funktionen">Funktionen</a></li>
           <li><a href="#werkzeuge">Messwerkzeuge</a></li>
-          <li><a href="#visual-coding">Visual Coding</a></li>
           <li><a href="#preise">Preise</a></li>
           <li><a href="#download">Download</a></li>
         </ul>
       </div>
       <div>
-        <h4>Lernen &amp; Hilfe</h4>
+        <h4>Hilfe</h4>
         <ul>
-          <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.de.md">Handbuch (DE)</a></li>
-          <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.en.md">Manual (EN)</a></li>
+          <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.de.md">Handbuch</a></li>
+          <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/V1_GUIDE.en.md">English manual</a></li>
           <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/COMPONENT_SUPPORT.md">Bauteilunterstützung</a></li>
-          <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/docs/LINUX.md">Linux-Installation</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -633,13 +657,12 @@
           <li><a href="https://github.com/Lyvt-Dev/ThinkCad/releases">Releases</a></li>
           <li><a href="https://github.com/Lyvt-Dev/ThinkCad/issues">Fehler melden</a></li>
           <li><a href="https://github.com/Lyvt-Dev/ThinkCad/blob/main/packaging/windows/THIRD_PARTY.md">Drittanbieter-Lizenzen</a></li>
-          <li><a href="#nyra">Nyra</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> ThinkCad. Alle Rechte vorbehalten.</span>
-      <span class="made">Entwickelt in Wuppertal · Windows &amp; Linux</span>
+      <span>© <span data-current-year>2026</span> ThinkCad. Alle Rechte vorbehalten.</span>
+      <span>Windows und Linux · Version 1.3.8</span>
     </div>
   </div>
 </footer>
