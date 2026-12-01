@@ -10,6 +10,14 @@ SSD1306-OLEDs, einen Sketch-Editor und eine compilerbasierte Arduino-API-Teilmen
 
 ![ThinkCad im Dark Mode](docs/desktop-dark-preview.png)
 
+## Neu in 1.3.9 — Neue Oberfläche
+
+Komplett überarbeitetes, professionelles Design: einheitliches Design-System für
+Hell, Dunkel (Graphit) und Halloween, Werkzeugleiste im Ribbon-Stil, kompakte
+Seitenleisten, flache Bauteilliste mit einklappbaren Kategorien und eine
+Arbeitsfläche im Zeichenblatt-Stil. Funktionen und Projektformat bleiben unverändert.
+[Versionshinweise](docs/RELEASE_NOTES_1.3.9.md)
+
 ## Neu in 1.3.8 — IR-Wellenformen und ESP32-C3
 
 IRremote-Sendungen erzeugen jetzt mikrosekundengenaue Trägerbursts und Pausen;

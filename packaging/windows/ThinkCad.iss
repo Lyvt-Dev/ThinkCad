@@ -1,5 +1,5 @@
 #ifndef Version
-  #define Version "1.3.8"
+  #define Version "1.3.9"
 #endif
 #ifndef StagingDir
   #define StagingDir "..\..\out\stage"
