@@ -51,7 +51,7 @@ private slots:
     QVERIFY(change(true));QVERIFY(settings.value("halloweenTheme").toBool());QVERIFY(!settings.value("darkMode").toBool());QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#2b2034"));QCOMPARE(qApp->palette().color(QPalette::Highlight),QColor("#ffad42"));
     Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#2b2034"));
     MainWindow window;window.show();shot(window,"halloween-workspace");
-    settings.setValue("halloweenTheme",false);Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#ffffff"));Theme::apply(true);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#17212f"));
+    settings.setValue("halloweenTheme",false);Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#ffffff"));Theme::apply(true);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#1a1e23"));
  }
  void initTestCase(){QCoreApplication::setOrganizationName("ThinkCadExperienceTests");QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temporary_.path());qputenv("THINKCAD_RECOVERY_DIR",temporary_.filePath("recovery").toUtf8());}
  void init(){QSettings().clear();Language::set("de");ComponentDesign::set("blocks");Theme::apply(false);}

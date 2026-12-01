@@ -26,13 +26,7 @@ QPushButton* button(const QString& text,const char* name,bool translate=true){au
 }
 WelcomePage::WelcomePage(QWidget* parent):QWidget(parent){
     setObjectName("startPage");
-    // Scoped to the welcome page: editor widgets retain their existing styling.
-    setStyleSheet("QWidget#startPage QPushButton {padding:6px 12px;} "
-                  "QWidget#startPage QPushButton:checked {background:palette(highlight);color:palette(highlighted-text);} "
-                  "QWidget#startPage QLabel#welcomeTitle {font-size:18px;font-weight:600;} "
-                  "QWidget#startPage QFrame#startDivider {border:0;background:palette(mid);max-width:1px;} "
-                  "QWidget#startPage QGroupBox {font-weight:600;margin-top:12px;} "
-                  "QWidget#startPage QGroupBox::title {subcontrol-origin:margin;left:12px;padding:0 4px;}");
+    // Visual styling lives in Theme so that light, dark and seasonal themes stay consistent.
     auto* root=new QHBoxLayout(this);root->setContentsMargins(0,0,0,0);root->setSpacing(0);
     auto* sidebarScroll=new QScrollArea;sidebarScroll->setObjectName("startNavigationScroll");sidebarScroll->setWidgetResizable(true);sidebarScroll->setFrameShape(QFrame::NoFrame);sidebarScroll->setFixedWidth(230);
     auto* sidebar=new QFrame;sidebar->setObjectName("startSidebar");auto* nav=new QVBoxLayout(sidebar);nav->setContentsMargins(14,18,14,14);nav->setSpacing(4);

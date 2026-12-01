@@ -91,7 +91,7 @@ void sizeSimulationButtons(QWidget* root){
         auto text=button->text();
         int width=std::max(88,button->fontMetrics().horizontalAdvance(text)+48);
         if(button->objectName()=="runButton")for(const auto* name:{"Simulation starten","Simulation stoppen"})width=std::max(width,button->fontMetrics().horizontalAdvance(Language::text(name))+48);
-        button->setFixedSize(width,36);
+        button->setFixedSize(width,32);
     }
 }
 QToolButton* addSimulationButton(QToolBar* bar,QAction* action,const char* name){

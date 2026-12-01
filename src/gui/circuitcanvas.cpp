@@ -389,7 +389,18 @@ if(e->button()==Qt::MiddleButton&&panning_){panning_=false;viewport()->unsetCurs
 void CircuitCanvas::keyPressEvent(QKeyEvent* e){if(e->key()==Qt::Key_Shift&&preview_&&wireStart_){preview_->setPath(previewPath(wirePoint(lastPointer_,Qt::ShiftModifier)));e->accept();return;}if(e->key()==Qt::Key_Escape){cancelWire();e->accept();}else if(e->key()==Qt::Key_Delete){removeSelected();e->accept();}else QGraphicsView::keyPressEvent(e);}
 void CircuitCanvas::wheelEvent(QWheelEvent* e){if(e->modifiers()&Qt::ControlModifier){zoom(e->angleDelta().y()>0?1.15:1/1.15);e->accept();}else QGraphicsView::wheelEvent(e);}
 QPointF CircuitCanvas::snapped(QPointF pos)const{if(!snap_||(QApplication::keyboardModifiers()&Qt::AltModifier))return pos;return {std::round(pos.x()/gridSize_)*gridSize_,std::round(pos.y()/gridSize_)*gridSize_};}
-void CircuitCanvas::drawBackground(QPainter* p,const QRectF& r){p->fillRect(r,palette().color(QPalette::Window));p->setPen(QPen(palette().color(QPalette::Mid),1));double visibleGrid=gridSize_;while(visibleGrid*transform().m11()<6)visibleGrid*=2;for(double x=std::floor(r.left()/visibleGrid)*visibleGrid;x<r.right();x+=visibleGrid)for(double y=std::floor(r.top()/visibleGrid)*visibleGrid;y<r.bottom();y+=visibleGrid)p->drawPoint(QPointF(x,y));}
+void CircuitCanvas::drawBackground(QPainter* p,const QRectF& r){
+    auto themed=[this](const char* key,QPalette::ColorRole fallback){const auto value=qApp->property(key).value<QColor>();return value.isValid()?value:palette().color(fallback);};
+    p->fillRect(r,themed("canvasBackground",QPalette::Window));
+    double visibleGrid=gridSize_;while(visibleGrid*transform().m11()<6)visibleGrid*=2;
+    // Major lines every five grid cells give the drawing area a drafting-sheet structure.
+    const double major=visibleGrid*5;const QPen majorPen(themed("canvasGridMajor",QPalette::AlternateBase),0);
+    p->setPen(majorPen);
+    for(double x=std::floor(r.left()/major)*major;x<r.right();x+=major)p->drawLine(QPointF(x,r.top()),QPointF(x,r.bottom()));
+    for(double y=std::floor(r.top()/major)*major;y<r.bottom();y+=major)p->drawLine(QPointF(r.left(),y),QPointF(r.right(),y));
+    p->setPen(QPen(themed("canvasGridMinor",QPalette::Mid),1));
+    for(double x=std::floor(r.left()/visibleGrid)*visibleGrid;x<r.right();x+=visibleGrid)for(double y=std::floor(r.top()/visibleGrid)*visibleGrid;y<r.bottom();y+=visibleGrid)p->drawPoint(QPointF(x,y));
+}
 
 QPointF CircuitCanvas::wirePoint(QPointF point,Qt::KeyboardModifiers modifiers)const{
     if(!wireStart_)return snapped(point);
