@@ -45,13 +45,13 @@ class ExperienceTests:public QObject {
  static void drop(CircuitCanvas* canvas,PartKind kind,const QString& model={},QPoint point={160,160}){QMimeData data;data.setData("application/x-thinkcad-component",QJsonDocument(QJsonObject{{"kind",int(kind)},{"model",model}}).toJson());QDragEnterEvent enter(point,Qt::CopyAction,&data,Qt::LeftButton,Qt::NoModifier);QApplication::sendEvent(canvas->viewport(),&enter);QDropEvent event(point,Qt::CopyAction,&data,Qt::LeftButton,Qt::NoModifier);QApplication::sendEvent(canvas->viewport(),&event);}
 private slots:
  void halloweenSettingsAndRestoration(){
-    QSettings settings;
+    QSettings settings;settings.setValue("darkMode",false); // Dark is the default since 1.3.9; this test checks Halloween leaves an explicit light choice alone.
     auto change=[&](bool save){QTimer::singleShot(0,[]{auto* dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());QVERIFY(dialog);auto* option=dialog->findChild<QCheckBox*>("preferencesHalloweenTheme");QVERIFY(option);option->setChecked(true);});QTimer::singleShot(40,[save]{auto* dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());QVERIFY(dialog);dialog->findChild<QDialogButtonBox*>()->button(save?QDialogButtonBox::Save:QDialogButtonBox::Cancel)->click();});return showPreferences(nullptr);};
     QVERIFY(!change(false));QVERIFY(!settings.value("halloweenTheme",false).toBool());QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#ffffff"));
     QVERIFY(change(true));QVERIFY(settings.value("halloweenTheme").toBool());QVERIFY(!settings.value("darkMode").toBool());QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#2b2034"));QCOMPARE(qApp->palette().color(QPalette::Highlight),QColor("#ffad42"));
     Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#2b2034"));
     MainWindow window;window.show();shot(window,"halloween-workspace");
-    settings.setValue("halloweenTheme",false);Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#ffffff"));Theme::apply(true);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#1a1e23"));
+    settings.setValue("halloweenTheme",false);Theme::apply(false);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#ffffff"));Theme::apply(true);QCOMPARE(qApp->palette().color(QPalette::Base),QColor("#2a313c"));
  }
  void initTestCase(){QCoreApplication::setOrganizationName("ThinkCadExperienceTests");QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temporary_.path());qputenv("THINKCAD_RECOVERY_DIR",temporary_.filePath("recovery").toUtf8());}
  void init(){QSettings().clear();Language::set("de");ComponentDesign::set("blocks");Theme::apply(false);}

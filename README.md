@@ -12,10 +12,11 @@ SSD1306-OLEDs, einen Sketch-Editor und eine compilerbasierte Arduino-API-Teilmen
 
 ## Neu in 1.3.9 — Neue Oberfläche
 
-Komplett überarbeitetes, professionelles Design: einheitliches Design-System für
-Hell, Dunkel (Graphit) und Halloween, Werkzeugleiste im Ribbon-Stil, kompakte
-Seitenleisten, flache Bauteilliste mit einklappbaren Kategorien und eine
-Arbeitsfläche im Zeichenblatt-Stil. Funktionen und Projektformat bleiben unverändert.
+Komplett neu gestaltete Oberfläche im Stil professioneller CAD-Programme:
+Titelzeile mit Schnellzugriff und Bauteilsuche, Multifunktionsleiste (Ribbon)
+mit Registerkarten und beschrifteten Gruppen, Dokument-Registerkarten,
+kompakte Paletten und ein blaugrauer Dark Mode als Standard. Funktionen und
+Projektformat bleiben unverändert.
 [Versionshinweise](docs/RELEASE_NOTES_1.3.9.md)
 
 ## Neu in 1.3.8 — IR-Wellenformen und ESP32-C3

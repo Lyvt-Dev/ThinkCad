@@ -34,7 +34,7 @@ int main(int argc,char** argv){
 #ifdef Q_OS_LINUX
     app.setDesktopFileName("io.github.LyvtDev.ThinkCad");
 #endif
-    Theme::apply(QSettings().value("darkMode",false).toBool());
+    Theme::apply(QSettings().value("darkMode",true).toBool());
     for(const auto& argument:app.arguments())if(argument.startsWith("--update-health-check=")){
         if(argument.mid(QString("--update-health-check=").size())!=QString(THINKERCAD_VERSION)){qCritical()<<"Updated application version does not match requested release";return 1;}
     }

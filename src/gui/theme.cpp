@@ -18,7 +18,9 @@ namespace {
 using Tokens=std::vector<std::pair<QString,QString>>;
 
 Tokens lightTokens(){return {
-    {"chrome","#e4e8ed"},{"window","#eef1f4"},{"surface","#f7f9fb"},{"base","#ffffff"},{"alt","#f5f7fa"},
+    {"titlebar","#dde2e8"},{"titleText","#2b3542"},{"tabrow","#e5e9ee"},{"ribbon","#f6f7f9"},{"ribbonText","#1f2933"},{"ribbonTabText","#44505e"},
+    {"ribbonLabel","#5f6b7a"},{"ribbonSep","#d3d9e0"},{"ribbonHover","#e2e8ef"},{"paletteTitle","#e3e7ec"},{"searchBg","#ffffff"},{"tabSep","#d3d9e0"},
+    {"chrome","#e5e9ee"},{"window","#eef1f4"},{"surface","#f7f9fb"},{"base","#ffffff"},{"alt","#f5f7fa"},
     {"raised","#ffffff"},{"canvas","#f9fafb"},{"gridMinor","#cbd3dc"},{"gridMajor","#e3e8ee"},
     {"border","#d3d9e0"},{"borderStrong","#bfc7d1"},{"borderHover","#9aa5b3"},
     {"text","#1f2933"},{"muted","#5f6b7a"},{"disabled","#a3adb8"},
@@ -28,23 +30,29 @@ Tokens lightTokens(){return {
     {"menu","#ffffff"},{"tooltip","#1f2933"},{"tooltipText","#f4f6f8"},
     {"scroll","#c3cbd5"},{"scrollHover","#9aa5b3"},{"handle","#ffffff"},{"mode","light"}};}
 
+// Dark colours follow the AutoCAD 2024 dark theme: deep blue-grey chrome,
+// a lighter ribbon and a dark drawing area.
 Tokens darkTokens(){return {
-    {"chrome","#16191d"},{"window","#1d2126"},{"surface","#22272d"},{"base","#1a1e23"},{"alt","#20252b"},
-    {"raised","#272d34"},{"canvas","#131619"},{"gridMinor","#2c333b"},{"gridMajor","#1c2126"},
-    {"border","#2f353d"},{"borderStrong","#3b424c"},{"borderHover","#56606c"},
-    {"text","#dde2e8"},{"muted","#8c96a2"},{"disabled","#5b636e"},
-    {"hover","#2a3038"},{"pressed","#333a43"},
+    {"titlebar","#1b232c"},{"titleText","#c9d1d9"},{"tabrow","#212932"},{"ribbon","#3c4454"},{"ribbonText","#f0f3f5"},{"ribbonTabText","#c3cbd3"},
+    {"ribbonLabel","#c3ccd4"},{"ribbonSep","#535d6e"},{"ribbonHover","#4b5568"},{"paletteTitle","#2a313c"},{"searchBg","#2a323d"},{"tabSep","#333c48"},
+    {"chrome","#212932"},{"window","#333b48"},{"surface","#3a4250"},{"base","#2a313c"},{"alt","#303845"},
+    {"raised","#434c5c"},{"canvas","#212932"},{"gridMinor","#34404d"},{"gridMajor","#29323c"},
+    {"border","#444e5e"},{"borderStrong","#525d6e"},{"borderHover","#6b7789"},
+    {"text","#eef1f4"},{"muted","#aab4c0"},{"disabled","#6b7480"},
+    {"hover","#4a5466"},{"pressed","#566173"},
     {"accentFill","#0d9488"},{"accentFillHover","#0f9f92"},{"accentFillPressed","#0b7a70"},{"accentText","#ffffff"},
-    {"accentLine","#2dd4bf"},{"accentSoft","#173a38"},{"selection","#1f5550"},
-    {"menu","#1f2329"},{"tooltip","#2a3038"},{"tooltipText","#eef1f4"},
-    {"scroll","#3a414a"},{"scrollHover","#56606c"},{"handle","#dde2e8"},{"mode","dark"}};}
+    {"accentLine","#2dd4bf"},{"accentSoft","#1d4f52"},{"selection","#275f63"},
+    {"menu","#2b323d"},{"tooltip","#3c4454"},{"tooltipText","#f0f3f5"},
+    {"scroll","#556070"},{"scrollHover","#6b7789"},{"handle","#eef1f4"},{"mode","dark"}};}
 
 Tokens halloweenTokens(){return {
+    {"titlebar","#150d1a"},{"titleText","#e9d9e6"},{"tabrow","#1a1120"},{"ribbon","#392842"},{"ribbonText","#fff1df"},{"ribbonTabText","#d9c6d6"},
+    {"ribbonLabel","#d9c6d6"},{"ribbonSep","#5a4565"},{"ribbonHover","#4b3454"},{"paletteTitle","#1a1120"},{"searchBg","#2b2034"},{"tabSep","#35263f"},
     {"chrome","#1a1120"},{"window","#211629"},{"surface","#2a1d33"},{"base","#2b2034"},{"alt","#35263f"},
     {"raised","#392842"},{"canvas","#1a1120"},{"gridMinor","#46344f"},{"gridMajor","#241a2c"},
     {"border","#4a3954"},{"borderStrong","#655170"},{"borderHover","#80618c"},
     {"text","#fff1df"},{"muted","#c8b6d0"},{"disabled","#a99bad"},
-    {"hover","#392842"},{"pressed","#4b3454"},
+    {"hover","#4b3454"},{"pressed","#5a4064"},
     {"accentFill","#ffad42"},{"accentFillHover","#ffc36e"},{"accentFillPressed","#e9952e"},{"accentText","#211629"},
     {"accentLine","#ffad42"},{"accentSoft","#614023"},{"selection","#614023"},
     {"menu","#211629"},{"tooltip","#392842"},{"tooltipText","#fff1df"},
@@ -85,18 +93,17 @@ QMenu::right-arrow { image: url(:/ui/chevron-right-@mode.png); width: 10px; heig
 
 /* Command bar (ribbon style) */
 QToolBar { background: @chrome; border: none; border-bottom: 1px solid @border; spacing: 4px; padding: 5px 10px; }
-QToolBar#speedBar { background: @window; padding: 3px 10px; }
 QToolBar::separator { background: @border; width: 1px; margin: 6px 10px; }
 QToolBar QLabel { color: @muted; }
 QToolButton { background: transparent; color: @text; border: 1px solid transparent; border-radius: 5px; padding: 5px 8px; }
 QToolButton:hover { background: @hover; border-color: @border; }
 QToolButton:pressed, QToolButton:checked { background: @pressed; border-color: @borderStrong; }
 QToolButton:disabled { color: @disabled; }
-QToolButton[simulationControl="true"] { background: @raised; color: @text; border: 1px solid @borderStrong; border-radius: 5px; padding: 4px 12px; }
-QToolButton[simulationControl="true"]:hover { background: @hover; border-color: @accentLine; }
+QToolButton[simulationControl="true"] { background: transparent; color: @ribbonText; border: 1px solid transparent; border-radius: 3px; padding: 2px 8px; }
+QToolButton[simulationControl="true"]:hover { background: @ribbonHover; border-color: @ribbonSep; }
 QToolButton[simulationControl="true"]:pressed, QToolButton[simulationControl="true"]:checked { background: @accentSoft; border-color: @accentLine; }
 QToolButton[simulationControl="true"]:focus { border-color: @accentLine; }
-QToolButton[simulationControl="true"]:disabled { color: @disabled; background: @window; }
+QToolButton[simulationControl="true"]:disabled { color: @disabled; }
 QToolButton#runButton { background: @accentFill; border-color: @accentFill; color: @accentText; font-weight: 600; }
 QToolButton#runButton:hover { background: @accentFillHover; border-color: @accentFillHover; }
 QToolButton#runButton:pressed, QToolButton#runButton:checked { background: @accentFillPressed; border-color: @accentFillPressed; }
@@ -238,6 +245,57 @@ QGroupBox#welcomeHero { background: @surface; border: 1px solid @border; border-
 QGroupBox#welcomeHero::title { left: 12px; font-size: 13px; }
 QFrame#recentProjectCard { background: transparent; border: none; border-bottom: 1px solid @border; }
 QFrame#recentProjectCard:hover { background: @hover; }
+
+/* AutoCAD-style application chrome */
+QToolBar#ribbonTitleBar { background: @titlebar; border: none; padding: 0; spacing: 0; }
+QToolBar#ribbonBar { background: @ribbon; border: none; padding: 0; spacing: 0; }
+QToolBar#documentBar { background: @tabrow; border: none; border-bottom: 1px solid @tabSep; padding: 0; spacing: 0; }
+QWidget#ribbonTitleRow { background: @titlebar; }
+QLabel#ribbonTitle { color: @titleText; }
+QToolButton#ribbonAppButton { padding: 2px 4px; border-radius: 3px; }
+QToolButton#ribbonAppButton::menu-indicator { image: none; width: 0; }
+QToolButton#ribbonQuickButton { color: @titleText; padding: 3px; border-radius: 3px; }
+QToolButton#ribbonQuickButton:hover { background: @ribbonHover; border-color: transparent; }
+QLineEdit#ribbonSearch { background: @searchBg; color: @text; border: 1px solid @tabSep; border-radius: 3px; padding: 2px 8px; min-height: 16px; }
+QLineEdit#ribbonSearch:hover { border-color: @accentLine; }
+QWidget#ribbonContainer { background: @ribbon; }
+QWidget#ribbonTabRow { background: @tabrow; }
+QTabBar#ribbonTabs::tab { background: transparent; color: @ribbonTabText; padding: 5px 12px; border: none; margin: 0; }
+QTabBar#ribbonTabs::tab:selected { background: @ribbon; color: @ribbonText; border: none; }
+QTabBar#ribbonTabs::tab:hover:!selected { background: @ribbonHover; color: @ribbonText; }
+QStackedWidget#ribbonPages, QScrollArea#ribbonPageScroll, QWidget#ribbonPage { background: @ribbon; border: none; }
+QScrollArea#ribbonPageScroll > QWidget > QWidget { background: @ribbon; }
+QFrame#ribbonPanel { background: transparent; border: none; }
+QFrame#ribbonSeparator { background: @ribbonSep; border: none; margin: 6px 0 4px 0; }
+QLabel#ribbonPanelLabel { color: @ribbonLabel; padding: 2px 4px 4px 4px; font-size: 11px; }
+QLabel#ribbonFieldLabel { color: @ribbonText; padding: 4px 2px 0 2px; }
+QToolBar#ribbonRow, QToolBar#speedBar { background: transparent; border: none; padding: 0; spacing: 2px; }
+QWidget#ribbonFieldRow QToolButton, QToolBar#ribbonRow QToolButton, QToolBar#speedBar QToolButton, QToolButton#ribbonLargeButton, QToolButton#ribbonSmallButton, QToolButton#ribbonToggleButton { color: @ribbonText; border: 1px solid transparent; border-radius: 3px; }
+QWidget#ribbonFieldRow QToolButton:hover, QToolBar#ribbonRow QToolButton:hover, QToolButton#ribbonLargeButton:hover, QToolButton#ribbonSmallButton:hover, QToolButton#ribbonToggleButton:hover { background: @ribbonHover; border-color: @ribbonSep; }
+QToolBar#ribbonRow QToolButton:checked, QToolButton#ribbonLargeButton:checked, QToolButton#ribbonSmallButton:checked, QToolButton#ribbonToggleButton:checked { background: transparent; border-color: transparent; }
+QToolBar#ribbonRow QToolButton:checked:hover, QToolButton#ribbonLargeButton:checked:hover, QToolButton#ribbonSmallButton:checked:hover { background: @ribbonHover; border-color: @ribbonSep; }
+QToolButton#wireButton:checked { background: @accentSoft; border-color: @accentLine; }
+QWidget#ribbonFieldRow QToolButton:disabled, QToolBar#ribbonRow QToolButton:disabled, QToolButton#ribbonLargeButton:disabled, QToolButton#ribbonSmallButton:disabled { color: @disabled; }
+QToolButton#ribbonLargeButton { padding: 2px 4px; }
+QToolButton#ribbonSmallButton { padding: 2px 6px; text-align: left; }
+QWidget#ribbonFieldRow QToolButton#runButton { background: @accentFill; border-color: @accentFill; color: @accentText; font-weight: 600; }
+QWidget#ribbonFieldRow QToolButton#runButton:hover { background: @accentFillHover; border-color: @accentFillHover; }
+QWidget#ribbonFieldRow { background: transparent; }
+QToolButton#normalSpeedButton { color: @ribbonText; padding: 3px 8px; border-radius: 3px; }
+QToolButton#normalSpeedButton:hover { background: @ribbonHover; }
+QWidget#documentRow { background: @tabrow; }
+QToolButton#documentMenuButton, QToolButton#documentNewButton { color: @ribbonTabText; padding: 3px 8px; border-radius: 3px; font-size: 15px; }
+QToolButton#documentMenuButton::menu-indicator { image: none; width: 0; }
+QTabBar#documentTabs::tab { background: transparent; color: @ribbonTabText; padding: 5px 18px; border: none; border-right: 1px solid @tabSep; margin: 0; }
+QTabBar#documentTabs::tab:selected { background: @ribbon; color: @ribbonText; font-weight: 600; border-bottom: none; }
+QTabBar#documentTabs::tab:hover:!selected { background: @ribbonHover; color: @ribbonText; }
+
+/* AutoCAD-style palettes */
+QWidget#dockTitleBar { background: @paletteTitle; border-bottom: 1px solid @border; }
+QLabel#dockTitleLabel { color: @text; font-weight: 600; font-size: 11px; }
+QToolButton#dockFloatButton { qproperty-icon: url(:/ui/float-@mode.png); padding: 2px; border-radius: 3px; }
+QToolButton#dockCloseButton { qproperty-icon: url(:/ui/close-@mode.png); padding: 2px; border-radius: 3px; }
+QStatusBar { background: @chrome; }
 )QSS";
 }
 
