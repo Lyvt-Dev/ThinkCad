@@ -34,7 +34,13 @@ jobs:
         run: |
           & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install zlib:x64-windows-static-md
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          "ZLIB_ROOT=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows-static-md" >> $env:GITHUB_ENV
+          $zlibRoot = "$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows-static-md"
+          # vcpkg renamed the static zlib archive across releases (zs.lib up to 1.3.x).
+          $zlibLibrary = @('zs.lib', 'zlibstatic.lib', 'zlib.lib', 'z.lib') | ForEach-Object { "$zlibRoot/lib/$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $zlibLibrary) { Get-ChildItem "$zlibRoot/lib" | Write-Host; throw 'Static zlib library not found.' }
+          Write-Host "Using static zlib: $zlibLibrary"
+          "ZLIB_ROOT=$zlibRoot" >> $env:GITHUB_ENV
+          "ZLIB_LIBRARY_RELEASE=$zlibLibrary" >> $env:GITHUB_ENV
       - name: Configure signing identity
         shell: pwsh
         env:
@@ -61,7 +67,7 @@ jobs:
           MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           . .github/scripts/Invoke-Checked.ps1
-          Invoke-Checked cmake @('-S', '.', '-B', 'build', '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_CXX_COMPILER=cl', '-DCMAKE_C_COMPILER=cl', '-DCMAKE_RC_COMPILER=rc', "-DZLIB_ROOT=$env:ZLIB_ROOT", "-DZLIB_LIBRARY_RELEASE=$env:ZLIB_ROOT/lib/zs.lib", "-DTHINKERCAD_PUBLISHER_SHA256=$env:PUBLISHER_SHA256")
+          Invoke-Checked cmake @('-S', '.', '-B', 'build', '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_CXX_COMPILER=cl', '-DCMAKE_C_COMPILER=cl', '-DCMAKE_RC_COMPILER=rc', "-DZLIB_ROOT=$env:ZLIB_ROOT", "-DZLIB_LIBRARY_RELEASE=$env:ZLIB_LIBRARY_RELEASE", "-DTHINKERCAD_PUBLISHER_SHA256=$env:PUBLISHER_SHA256")
           $headers = @('-std=c++20', '-fsyntax-only', '-Isdk', '-Isdk/vendor/busio', '-Isdk/vendor/sensor', '-Isdk/vendor/bme280', '-Isdk/vendor/mpu6050', '-Isdk/vendor/mfrc522', '-Isdk/vendor/dallas', 'tests/vendor_sdk_headers.cpp')
           Invoke-Checked g++ $headers
           Invoke-Checked g++ ($headers + @('-DTHINKCAD_DEBUG_TRANSPORT=1'))
