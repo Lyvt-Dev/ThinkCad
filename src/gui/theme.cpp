@@ -67,7 +67,9 @@ QString resolve(QString sheet,Tokens tokens){
     return sheet;
 }
 
-const char* styleSheetTemplate=R"QSS(
+// MSVC limits a single string literal to about 16 KB, so the sheet is split.
+const char* const styleSheetParts[]={
+R"QSS(
 * { outline: 0; }
 QMainWindow, QDialog { background: @window; }
 QMainWindow::separator { background: @chrome; width: 4px; height: 4px; }
@@ -188,7 +190,8 @@ QSlider::add-page:vertical { background: @accentLine; border-radius: 2px; }
 QSlider::handle:vertical { background: @handle; border: 2px solid @accentLine; width: 10px; height: 10px; margin: 0 -5px; border-radius: 7px; }
 
 /* Scroll bars */
-QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
+)QSS",
+R"QSS(QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
 QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
 QScrollBar::handle:vertical { background: @scroll; min-height: 28px; border-radius: 3px; margin: 2px; }
 QScrollBar::handle:horizontal { background: @scroll; min-width: 28px; border-radius: 3px; margin: 2px; }
@@ -296,7 +299,7 @@ QLabel#dockTitleLabel { color: @text; font-weight: 600; font-size: 11px; }
 QToolButton#dockFloatButton { qproperty-icon: url(:/ui/float-@mode.png); padding: 2px; border-radius: 3px; }
 QToolButton#dockCloseButton { qproperty-icon: url(:/ui/close-@mode.png); padding: 2px; border-radius: 3px; }
 QStatusBar { background: @chrome; }
-)QSS";
+)QSS"};
 }
 
 void Theme::apply(bool dark){
@@ -337,6 +340,7 @@ void Theme::apply(bool dark){
     qApp->setProperty("canvasGridMinor",c("gridMinor"));
     qApp->setProperty("canvasGridMajor",c("gridMajor"));
 
-    qApp->setStyleSheet(resolve(QString::fromUtf8(styleSheetTemplate),t));
+    QString sheet;for(const char* part:styleSheetParts)sheet+=QString::fromUtf8(part);
+    qApp->setStyleSheet(resolve(sheet,t));
     for(auto* widget:qApp->allWidgets())if(auto* editor=qobject_cast<QPlainTextEdit*>(widget))for(auto* highlighter:editor->document()->findChildren<QSyntaxHighlighter*>())highlighter->rehighlight();
 }
